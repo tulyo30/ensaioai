@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ensaio Fotográfico com IA</title>
+    <!-- SEO Tags -->
+    <meta name="description"
+        content="Transforme sua imagem com a inteligência artificial. Entre em contato para saber mais sobre nossos ensaios fotográficos com IA.">
+    <meta name="theme-color" content="#0a0a0a">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #161616;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-color: #25D366;
+            --accent-hover: #20bd5a;
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to bottom, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subheadline {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--accent-color) 0%, #128c7e 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .whatsapp-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-text {
+            z-index: 2;
+        }
+
+        .small-line {
+            display: block;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .status-msg {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            height: 1.2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .status-msg.visible {
+            opacity: 1;
+        }
+
+        /* Pulsing effect for the button */
+        .whatsapp-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 16px;
+        }
+
+        .whatsapp-btn:hover::after {
+            opacity: 0.1;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1 id="headline">Ensaio Fotográfico com IA</h1>
+            <p class="subheadline" id="subheadline">Clique no botão abaixo para falar com um atendente no WhatsApp e
+                receber exemplos + valores.</p>
+        </header>
+
+        <button id="cta-button" class="whatsapp-btn">
+            <span class="btn-text">Falar com um atendente agora</span>
+        </button>
+
+        <span class="small-line">Atendimento rápido no WhatsApp.</span>
+
+        <div id="status-message" class="status-msg">Abrindo WhatsApp...</div>
+    </div>
+
+    <script>
+        const whatsappLink = "https://wa.me/5511955541236?text=Ol%C3%A1%2C%20vim%20pelo%20an%C3%BAncio%20e%20quero%20fazer%20meu%20ensaio%20fotogr%C3%A1fico%20com%20IA.%20Pode%20me%20enviar%20exemplos%20e%20valores%3F";
+        const btn = document.getElementById('cta-button');
+        const statusMsg = document.getElementById('status-message');
+
+        btn.addEventListener('click', function () {
+            // Show status message
+            statusMsg.classList.add('visible');
+
+            // Open WhatsApp in new tab
+            window.open(whatsappLink, '_blank');
+
+            // Fallback redirect after 1200ms
+            setTimeout(() => {
+                window.location.href = whatsappLink;
+            }, 1200);
+        });
+    </script>
+</body>
+
+</html>
